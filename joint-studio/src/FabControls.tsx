@@ -7,11 +7,14 @@ export function FabControls({
   viewShowPath,
   onChange,
   onExport,
+  catalogActive = false,
 }: {
   params: JointParams;
   viewShowPath: boolean;
   onChange: (fn: (host: HostSession) => void) => void;
   onExport: () => void;
+  /** Catalog (non-voxel) joint shown: voxel CNC preview and export are off. */
+  catalogActive?: boolean;
 }) {
   return (
     <>
@@ -64,7 +67,8 @@ export function FabControls({
         <input
           type="checkbox"
           data-testid="toggle-paths"
-          checked={viewShowPath}
+          disabled={catalogActive}
+          checked={viewShowPath && !catalogActive}
           onChange={(e) => onChange((h) => h.setView({ showMillingPath: e.target.checked }))}
         />{t("Show milling path (M)")}</label>
       <div className="row">
@@ -79,7 +83,10 @@ export function FabControls({
           </select>
         </label>
       </div>
-      <button type="button" className="primary full" data-testid="export-gcode" onClick={onExport}>{t("Export milling path (E)")}</button>
+      {catalogActive ? (
+        <p className="sub" data-testid="cnc-voxel-only-note">{t("3-axis voxel CNC toolpaths and G-code export are only available for voxel joints.")}</p>
+      ) : null}
+      <button type="button" className="primary full" data-testid="export-gcode" disabled={catalogActive} onClick={onExport}>{t("Export milling path (E)")}</button>
     </>
   );
 }

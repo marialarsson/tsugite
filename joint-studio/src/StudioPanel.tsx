@@ -476,6 +476,7 @@ export function StudioPanel({
           viewShowPath={view.showMillingPath}
           onChange={onHostChange}
           onExport={onExport}
+          catalogActive={view.catalogJointId != null}
         />
       </section>
 

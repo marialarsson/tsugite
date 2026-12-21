@@ -7180,6 +7180,7 @@ export const phrases: Record<string, Phrase> = {
   "Sheet layers": { de: "Planebenen", ru: "Слои листа" },
   "Shift": { de: "Umschalt", ru: "Shift" },
   "Show feedback (F)": { de: "Rückmeldung anzeigen (F)", ru: "Показать отзыв (F)" },
+  "3-axis voxel CNC toolpaths and G-code export are only available for voxel joints.": { de: "3-Achsen-Voxel-CNC-Fräsbahnen und G-Code-Export gibt es nur für Voxel-Verbindungen.", ru: "Траектории 3-осевого воксельного ЧПУ и экспорт G-кода доступны только для воксельных соединений." },
   "Show milling path (M)": { de: "Fräsbahn anzeigen (M)", ru: "Показать траекторию фрезерования (M)" },
   "Show more": { de: "Mehr anzeigen", ru: "Показать ещё" },
   "Show or hide the red, green, and blue axes.": { de: "Rote, grüne und blaue Achsen ein- oder ausblenden.", ru: "Показать или скрыть красную, зелёную и синюю оси." },

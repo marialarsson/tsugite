@@ -301,6 +301,10 @@ export function App() {
   }
 
   function exportCnc() {
+    if (host.catalogJointActive()) {
+      setMessage("3-axis voxel CNC toolpaths and G-code export are only available for voxel joints.");
+      return;
+    }
     const result = host.exportCnc();
     const base = host.getAssembly().name || "joint";
     const files = Object.entries(result.files).map(([label, content]) => ({

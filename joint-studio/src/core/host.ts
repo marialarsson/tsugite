@@ -535,10 +535,12 @@ export class HostSession {
   }
 
   getToolpaths(): TimberToolpath[] {
+    if (this.catalogJointActive()) return [];
     return generateToolpaths(primaryJoint(this.assembly));
   }
 
   getToolpathPreview(): Float32Array[] {
+    if (this.catalogJointActive()) return [];
     return toolpathPreviewPositions(this.getToolpaths(), primaryJoint(this.assembly));
   }
 
@@ -1571,6 +1573,7 @@ export class HostSession {
   }
 
   exportCnc(id?: ExporterId): ExportResult {
+    if (this.catalogJointActive()) return { files: {}, extension: "" };
     return exportCnc(primaryJoint(this.assembly), id);
   }
 
